@@ -1,12 +1,56 @@
+## Introduction
+
+This template includes:
+
+- [Nx](https://nx.dev/) workspace
+- Api app
+- Admin UI app with [React Admin](https://marmelab.com/react-admin/)
+  - React Admin Data Provider
+  - React Admin Auth Provider with [Firebase Auth](https://firebase.google.com/docs/auth)
+  - Login, Password Reset Pages
+  - Sample Dashboard, Posts resource
+- Admin Api app with [Fastify](https://fastify.dev/)
+- CI/CD with GitHub Actions
+- Deployment to Google Cloud Run using Environments
+
 ## Setup
+
+### Requirements
+
+- [Node.js](https://nodejs.org/) v20 or later
+- [pnpm](https://pnpm.io/) v9 or later
+
+### Create a new GitHub repository
 
 Use this template by creating a new repository and clicking the "Use this template" button on 
 [repository page](https://github.com/startupsdna-tools/backend-template).
+
+### Clone the repository
+
+```bash
+git clone <repository-url>
+```
 
 ### Install dependencies
 
 ```bash
 pnpm install
+```
+
+### Configure local environment
+
+Create a `.env.local` file in the root of the repository and add the following environment variables:
+
+```dotenv
+# Admin Auth (required)
+ADMIN_AUTH_PROJECT_ID=
+ADMIN_AUTH_TENANT_ID=
+VITE_ADMIN_AUTH_API_KEY=
+VITE_ADMIN_AUTH_TENANT_ID=${ADMIN_AUTH_TENANT_ID}
+
+# Admin Auth (optional)
+VITE_ADMIN_AUTH_EMAIL=
+VITE_ADMIN_AUTH_PASSWORD=
 ```
 
 ## Development
