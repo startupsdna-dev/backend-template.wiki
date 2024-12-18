@@ -10,6 +10,7 @@ This template includes:
   - Login, Password Reset Pages
   - Sample Dashboard, Posts resource
 - Admin Api app with [Fastify](https://fastify.dev/)
+- GCP compliant logger format with [Pino](https://getpino.io/)
 - CI/CD with GitHub Actions
 - Deployment to Google Cloud Run using Environments
 
