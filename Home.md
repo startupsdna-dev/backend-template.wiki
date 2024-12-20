@@ -3,7 +3,7 @@
 This template includes:
 
 - [Nx](https://nx.dev/) workspace
-- Api app
+- Api app (in progress)
 - Admin UI app with [React Admin](https://marmelab.com/react-admin/)
   - React Admin Data Provider
   - React Admin Auth Provider with [Firebase Auth](https://firebase.google.com/docs/auth)
@@ -12,7 +12,8 @@ This template includes:
 - Admin Api app with [Fastify](https://fastify.dev/)
 - GCP compliant logger format with [Pino](https://getpino.io/)
 - CI/CD with GitHub Actions
-- Deployment to Google Cloud Run using Environments
+  - Separate workflows for pull requests checks (lint, test) and deployment
+  - Deployment to Google Cloud Run using Environments
 
 ## Setup
 
