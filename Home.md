@@ -73,6 +73,7 @@ Add the following to your repository [Actions Secrets and Variables](https://doc
    - `GCP_REGION`: Default Google Cloud Region for services.
    - `DOCKER_REPOSITORY`: Google Cloud Artifact Registry repository name.
 
-2. Firebase Auth environment variables:
+2. Admin service environment variables:
    - `ADMIN_AUTH_API_KEY`: Firebase API Key for Admin Auth.
    - `ADMIN_AUTH_TENANT_ID`: GCP Identity Platform Tenant ID.
+   - `ADMIN_API_BASE_URL`: Base URL for Admin API service (usually available after deploying api service).
