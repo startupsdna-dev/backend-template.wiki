@@ -63,6 +63,31 @@ VITE_ADMIN_AUTH_PASSWORD=
 
 Deployment is done automatically by GitHub Actions. It deploys [Cloud Run](https://cloud.google.com/run) service on [Google Cloud Platform](https://cloud.google.com).
 
+### Prepare Google Cloud Platform
+
+1. Create a new project on Google Cloud Platform.
+
+2. Enable the following services:
+   - Cloud Run
+   - Artifact Registry
+   - Secret Manager
+   - Identity Platform
+
+3. Create Service Account for deployment (with GitHub Actions) with the following roles:
+   - Service Account User
+   - Cloud Run Admin
+   - Artifact Registry Admin
+   - Storage Object Admin
+
+   3.1. Create a new Service Account key in JSON format and save it for later.
+
+4. Create a new Artifact Registry repository for Docker images.
+   - Name (example): `backend`
+   - Region: choose region where you are going to deploy services
+
+
+### Configure GitHub Actions
+
 Add the following to your repository [Actions Secrets and Variables](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/store-information-in-variables) for each environment:
 
 > Some of the environment variables are secrets and should be stored in GitHub Secrets.
