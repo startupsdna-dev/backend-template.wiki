@@ -102,3 +102,19 @@ Add the following to your repository [Actions Secrets and Variables](https://doc
    - `ADMIN_AUTH_API_KEY`: Firebase API Key for Admin Auth.
    - `ADMIN_AUTH_TENANT_ID`: GCP Identity Platform Tenant ID.
    - `ADMIN_API_BASE_URL`: Base URL for Admin API service (usually available after deploying api service).
+
+    
+### Configure SQL Database for Drizzle ORM
+
+1. Create a new SQL Database on Google Cloud Platform.
+2. Create a new database and user.
+3. Create a new Secret in Google Cloud Secret Manager with the following name and value:
+   - Name: `DB_URL`
+   - Value: `postgresql://{user}:{password}@{host}:{port}/{database}?schema=public`
+4. Make sure to add the following roles to the Compute Engine Service Account `{projectId}-compute@developer.gserviceaccount.com`:
+   - Cloud SQL Client
+   - Secret Manager Secret Accessor
+5. Uncomment service environment variables for DB_URL in these files:
+   - `deployment/api/service.yaml`
+   - `deployment/admin-api/service.yaml`
+   - `deployment/db/job.yaml`
